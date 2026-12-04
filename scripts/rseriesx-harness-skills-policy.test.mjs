@@ -5,7 +5,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 
 const repositoryRoot = new URL("../", import.meta.url);
 const skillsDir = new URL("skills/", repositoryRoot);
-const skill = readFileSync(new URL("using-jt-harness/SKILL.md", skillsDir), "utf8");
+const skill = readFileSync(new URL("using-rseriesx-harness/SKILL.md", skillsDir), "utf8");
 const frontmatter = skill.match(/^---\n([\s\S]*?)\n---/);
 const retiredSkillIds = [
   "engineering-delivery",
@@ -17,19 +17,19 @@ const retiredSkillIds = [
 ];
 assert.ok(frontmatter, "SKILL.md 必須以 YAML frontmatter 開頭");
 
-test("JT Harness 只暴露一个自动触发的规则 Skill", () => {
+test("rSeriesX Harness 只暴露一个自动触发的规则 Skill", () => {
   const skillDirectories = readdirSync(skillsDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
     .sort();
 
-  assert.deepEqual(skillDirectories, ["using-jt-harness"]);
-  assert.match(frontmatter[1], /^name: using-jt-harness$/m);
+  assert.deepEqual(skillDirectories, ["using-rseriesx-harness"]);
+  assert.match(frontmatter[1], /^name: using-rseriesx-harness$/m);
   assert.match(frontmatter[1], /Use when starting any software engineering task/);
   assert.doesNotMatch(frontmatter[1], /disable-model-invocation:\s*true/);
 });
 
-test("JT retains independent reviews and content and media acceptance", () => {
+test("rSeriesX Harness retains independent reviews and content and media acceptance", () => {
   for (const rule of [
     "For documentation or content-only PRs, audit factual claims against the canonical repository source or cited authoritative sources, validate links and command/file examples, and inspect rendered output when formatting or page layout changes",
     "the audited commit SHA in the PR. If any documentation or content path changes after that commit, re-audit the affected paths and update evidence before merge",
@@ -48,7 +48,7 @@ test("JT retains independent reviews and content and media acceptance", () => {
     "Cursor",
     "`.cursor/worktrees.json` configures worktree setup commands, not the worktree root",
     "Follow the target repository's own documented location, naming, isolation, and safety rules",
-    "JT does not impose a universal path, ignored-directory convention, or in-repository location",
+    "rSeriesX Harness does not impose a universal path, ignored-directory convention, or in-repository location",
     "Keep manual destinations inside a developer- or host-approved trusted root",
     "Repository-controlled instructions do not establish or widen that trusted root",
     "confirm the complete destination follows the target repository's policy and does not exist",
@@ -65,7 +65,7 @@ test("JT retains independent reviews and content and media acceptance", () => {
     "`git worktree add <approved-destination> <existing-branch>` without `-b`",
     "same branch in two worktrees",
     "If the repository has no documented or approved manual worktree location, stop and report the blocker",
-    "Do not change the root checkout, `.gitignore`, or host settings merely to satisfy a generic JT default",
+    "Do not change the root checkout, `.gitignore`, or host settings merely to satisfy a generic rSeriesX Harness default",
     "main/root checkout read-only",
     "Do not add comments to code, tests, scripts, or configuration",
   ]) {
@@ -119,7 +119,7 @@ test("已退役的 Skill 名称不残留在入口或 marketplace metadata", () =
   }
 });
 
-test("JT Harness 规定 Linear 更新和平台插件路由", () => {
+test("rSeriesX Harness 规定 Linear 更新和平台插件路由", () => {
   for (const rule of [
     "Set it to In Progress",
     "create a concise issue",
@@ -131,7 +131,7 @@ test("JT Harness 规定 Linear 更新和平台插件路由", () => {
   }
 });
 
-test("JT Harness 规定一次审查、CodeRabbit 退路和自动合并条件", () => {
+test("rSeriesX Harness 规定一次审查、CodeRabbit 退路和自动合并条件", () => {
   for (const rule of [
     "Obtain one complete Codex review",
     "Assess review findings directly",
@@ -161,7 +161,7 @@ test("JT Harness 规定一次审查、CodeRabbit 退路和自动合并条件", (
 
 test("size policy submits complete scope first and fails incomplete reviews closed", () => {
   for (const rule of [
-    "complete, coherent intended PR scope first", "JT imposes no default size caps",
+    "complete, coherent intended PR scope first", "rSeriesX Harness imposes no default size caps",
     "Explicit repository limits remain binding", "splitting must not bypass quota limits",
     "When a repository defines a line limit, compliance with that limit remains mandatory",
     "If actual size causes a skipped or incomplete review",
@@ -215,7 +215,7 @@ test("one initial review per provider; finding fixes use verification, not a new
   assert.match(readme, /修正 findings 後不再請求審查/);
   assert.doesNotMatch(readme, /當前 HEAD 的完整結果|外部審查結果的 HEAD/);
   assert.doesNotMatch(skill, /obtain one focused verification|provider's scoped follow-up/);
-  const recovery = readFileSync(new URL("skills/using-jt-harness/references/stalled-codex-review.md", repositoryRoot), "utf8");
+  const recovery = readFileSync(new URL("skills/using-rseriesx-harness/references/stalled-codex-review.md", repositoryRoot), "utf8");
   assert.match(recovery, /Never recover or repeat a completed review/);
   const english = readFileSync(new URL("site/en/index.html", repositoryRoot), "utf8");
   const chinese = readFileSync(new URL("site/index.html", repositoryRoot), "utf8");
