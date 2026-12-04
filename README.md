@@ -15,11 +15,11 @@ codex plugin marketplace add https://github.com/r-seriesx/jt-harness-plugin --re
 codex plugin add jt-harness-plugin@jurislm-jt-harness
 ```
 
-安裝或更新後，開啟新的 Codex session，讓 Skill 重新載入。
+若先前以改名前的外掛 id 安裝，須依上方指令重新安裝；僅重新載入不足以完成遷移。重裝後開啟新的 Codex session，讓 Skill 重新載入。
 
 ### Cursor
 
-在 Cursor 的 Customize → Plugins 選擇 From GitHub Repository，輸入 `https://github.com/r-seriesx/jt-harness-plugin`，然後安裝 `jt-harness-plugin`。更新後重新載入 Cursor，並確認 `using-jt-harness` Skill 已出現。
+在 Cursor 的 Customize → Plugins 選擇 From GitHub Repository，輸入 `https://github.com/r-seriesx/jt-harness-plugin`，然後安裝 `jt-harness-plugin`。若先前以改名前的外掛 id 安裝，須先移除舊外掛再依此重裝；僅重新載入不足以完成遷移。重裝後重新載入 Cursor，並確認 `using-jt-harness` Skill 已出現。
 
 ## 範圍
 
