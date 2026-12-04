@@ -4,13 +4,13 @@ import test from "node:test";
 
 import { releaseRepositoryUrl, runReleasePrAutoMerge } from "./release-pr-auto-merge.mjs";
 
-const REPOSITORY = "jurislm/rseriesx-harness-plugin";
+const REPOSITORY = "jurislm/jt-harness-plugin";
 const REPOSITORY_API_PATH = "/repositories/1377922823";
 function repo(owner = "jurislm", id = 1377922823, ownerId = 273012487) {
   return {
     id,
-    name: "rseriesx-harness-plugin",
-    full_name: `${owner}/rseriesx-harness-plugin`,
+    name: "jt-harness-plugin",
+    full_name: `${owner}/jt-harness-plugin`,
     owner: { id: ownerId, login: owner, type: "Organization" },
     default_branch: "main",
   };
@@ -186,7 +186,7 @@ test("waits for Woodpecker statuses on the updated head before merging", async (
 for (const owner of ["jurislm", "r-seriesx"]) {
   test(`resolves and merges for canonical owner ${owner}`, async () => {
     const gitHub = fakeGitHub({ repository: repo(owner) });
-    assert.equal(await releaseRepositoryUrl({ token: "token", commitSha: CI_SHA, fetchImpl: gitHub.fetchImpl }), `https://github.com/${owner}/rseriesx-harness-plugin`);
+    assert.equal(await releaseRepositoryUrl({ token: "token", commitSha: CI_SHA, fetchImpl: gitHub.fetchImpl }), `https://github.com/${owner}/jt-harness-plugin`);
     assert.equal((await run(gitHub)).status, "merged");
     assert.equal(gitHub.merges().length, 1);
   });

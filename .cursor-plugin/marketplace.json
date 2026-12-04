@@ -1,11 +1,11 @@
 {
-  "name": "rseriesx-harness",
+  "name": "jurislm-jt-harness",
   "owner": {
     "name": "JurisLM"
   },
   "plugins": [
     {
-      "name": "rseriesx-harness-plugin",
+      "name": "jt-harness-plugin",
       "source": ".",
       "description": "JurisLM's engineering delivery rules for Cursor."
     }

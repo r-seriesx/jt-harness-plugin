@@ -20,21 +20,21 @@ for (const [schemaPath, documentPath] of [
   assert.ok(validate(readJson(documentPath)), ajv.errorsText(validate.errors));
 }
 
-assert.equal(plugin.name, "rseriesx-harness-plugin");
+assert.equal(plugin.name, "jt-harness-plugin");
 assert.equal(fallback.name, plugin.name);
 assert.match(packageJson.version, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/);
 assert.notEqual(packageJson.version, "0.1.0");
 assert.equal(plugin.version, packageJson.version);
 assert.equal(fallback.version, plugin.version);
-assert.equal(plugin.extensions["com.openai"].interface.displayName, "rSeriesX Harness Plugin");
+assert.equal(plugin.extensions["com.openai"].interface.displayName, "JT Harness Plugin");
 assert.deepEqual(plugin.extensions["com.openai"].interface.defaultPrompt, [
-  "Use using-rseriesx-harness for this engineering task.",
+  "Use using-jt-harness for this engineering task.",
 ]);
 assert.equal(fallback.skills, "./skills/");
 assert.equal(cursorPlugin.name, plugin.name);
-assert.equal(cursorPlugin.displayName, "rSeriesX Harness Plugin");
+assert.equal(cursorPlugin.displayName, "JT Harness Plugin");
 assert.equal(cursorPlugin.skills, "./skills/");
-assert.equal(cursorMarketplace.name, "rseriesx-harness");
+assert.equal(cursorMarketplace.name, "jurislm-jt-harness");
 assert.equal(cursorMarketplace.owner.name, "JurisLM");
 assert.deepEqual(cursorMarketplace.plugins.map(({ name, source }) => ({ name, source })), [
   { name: plugin.name, source: "." },
@@ -45,19 +45,19 @@ assert.equal(Object.hasOwn(plugin.extensions["com.openai"], "apps"), false);
 assert.equal(Object.hasOwn(plugin.extensions["com.openai"], "hooks"), false);
 
 const entry = marketplace.plugins.find((item) => item.name === plugin.name);
-assert.ok(entry, "marketplace must contain rseriesx-harness-plugin");
+assert.ok(entry, "marketplace must contain jt-harness-plugin");
 assert.equal(entry.source.source, "url");
-assert.equal(entry.source.url, "https://github.com/r-seriesx/rseriesx-harness-plugin");
+assert.equal(entry.source.url, "https://github.com/r-seriesx/jt-harness-plugin");
 assert.equal(entry.source.ref, "main");
 assert.equal(entry.policy.installation, "AVAILABLE");
 assert.equal(entry.policy.authentication, "ON_INSTALL");
 assert.equal(entry.category, "Developer tools");
 
-const expectedSkills = ["using-rseriesx-harness"];
+const expectedSkills = ["using-jt-harness"];
 const actualSkills = readdirSync(join(root, "skills"), { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name)
   .sort();
 assert.deepEqual(actualSkills, expectedSkills);
 assert.equal(packageJson.private, true);
-console.log("rSeriesX Harness plugin manifests valid");
+console.log("JT Harness plugin manifests valid");
