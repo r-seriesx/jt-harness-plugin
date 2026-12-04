@@ -1,8 +1,8 @@
-# rSeriesX Harness Plugin
+# JT Harness Plugin
 
-JurisLM 的 Codex／Cursor Plugin，包含唯一的軟體工程交付 Skill：[`using-rseriesx-harness`](skills/using-rseriesx-harness/SKILL.md)。純文件、內容或非執行媒體 PR 須分別完成內容 audit 或媒體驗收。
+JurisLM 的 Codex／Cursor Plugin，包含唯一的軟體工程交付 Skill：[`using-jt-harness`](skills/using-jt-harness/SKILL.md)。純文件、內容或非執行媒體 PR 須分別完成內容 audit 或媒體驗收。
 
-官方網站：[rSeriesX Harness Plugin](https://r-seriesx.github.io/rseriesx-harness-plugin/)
+官方網站：[JT Harness Plugin](https://r-seriesx.github.io/jt-harness-plugin/)
 
 ## 安裝
 
@@ -11,15 +11,15 @@ Codex 與 CodeRabbit 是每個 PR 各自獨立的審查條件，僅適用 Skill 
 ### Codex
 
 ```bash
-codex plugin marketplace add https://github.com/r-seriesx/rseriesx-harness-plugin --ref main
-codex plugin add rseriesx-harness-plugin@rseriesx-harness
+codex plugin marketplace add https://github.com/r-seriesx/jt-harness-plugin --ref main
+codex plugin add jt-harness-plugin@jurislm-jt-harness
 ```
 
-安裝或更新後，開啟新的 Codex session，讓 Skill 重新載入。
+若先前以改名前的外掛 id 安裝，須依上方指令重新安裝；僅重新載入不足以完成遷移。重裝後開啟新的 Codex session，讓 Skill 重新載入。
 
 ### Cursor
 
-在 Cursor 的 Customize → Plugins 選擇 From GitHub Repository，輸入 `https://github.com/r-seriesx/rseriesx-harness-plugin`，然後安裝 `rseriesx-harness-plugin`。更新後重新載入 Cursor，並確認 `using-rseriesx-harness` Skill 已出現。
+在 Cursor 的 Customize → Plugins 選擇 From GitHub Repository，輸入 `https://github.com/r-seriesx/jt-harness-plugin`，然後安裝 `jt-harness-plugin`。若先前以改名前的外掛 id 安裝，須先移除舊外掛再依此重裝；僅重新載入不足以完成遷移。重裝後重新載入 Cursor，並確認 `using-jt-harness` Skill 已出現。
 
 ## 範圍
 
@@ -27,10 +27,10 @@ codex plugin add rseriesx-harness-plugin@rseriesx-harness
 
 ## 本機 PR size gate
 
-在目標 repository 執行 `node /path/to/rseriesx-harness-plugin/scripts/review-size-gate.mjs <實際PR目標ref> HEAD`。
+在目標 repository 執行 `node /path/to/jt-harness-plugin/scripts/review-size-gate.mjs <實際PR目標ref> HEAD`。
 在本 plugin 目錄也可用 `npm run review:size -- <實際PR目標ref> HEAD`。
 輸出完整 JSON coverage，成功退出碼為 0，超過明定 repository 門檻為 1，無法可靠計數為 2。
-預設不套用 changed paths、行數或 patch bytes 上限；完整記錄所有變更的量測與路徑，不推定廠商有通用行數上限。既有 repository 明定的限制仍必須遵守。先提交完整合理範圍，不依 rSeriesX Harness 大小估計預先拆分。大小通過不代表完整審查，未依 Skill 例外忽略的 Codex／CodeRabbit 審查，均須提供PR 範圍的完整結果與逐路徑覆蓋，不限定第一次推送的 SHA；實際因範圍被跳過或不完整時，必須拆成可獨立驗證的 PR。
+預設不套用 changed paths、行數或 patch bytes 上限；完整記錄所有變更的量測與路徑，不推定廠商有通用行數上限。既有 repository 明定的限制仍必須遵守。先提交完整合理範圍，不依 JT Harness 大小估計預先拆分。大小通過不代表完整審查，未依 Skill 例外忽略的 Codex／CodeRabbit 審查，均須提供PR 範圍的完整結果與逐路徑覆蓋，不限定第一次推送的 SHA；實際因範圍被跳過或不完整時，必須拆成可獨立驗證的 PR。
 可用第三參數 JSON 指定 repository 門檻，例如 `'{"changedPaths":10}'`。等於門檻可通過，超過明定門檻須按可驗收功能拆 PR；本機與 CI 應傳入相同限制，不以拆分繞過 quota。
 大小通過不代表審查通過，完整規則與官方來源見 Skill。
 

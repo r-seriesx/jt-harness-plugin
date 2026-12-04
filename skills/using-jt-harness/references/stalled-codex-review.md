@@ -12,7 +12,7 @@ Explicit errors, quota limits and finished reviews with no result follow the exi
 
 ## One bounded recovery
 
-Apply a documented provider recovery window when available. Otherwise, rSeriesX Harness's internal default is at least 20 minutes without fresh progress in the unfinished review, confirmed by two live checks at least 5 minutes apart. These are internal detection thresholds, not an OpenAI timeout or SLA. Fresh progress means continue waiting with backed-off checks and independent task work.
+Apply a documented provider recovery window when available. Otherwise, JT Harness's internal default is at least 20 minutes without fresh progress in the unfinished review, confirmed by two live checks at least 5 minutes apart. These are internal detection thresholds, not an OpenAI timeout or SLA. Fresh progress means continue waiting with backed-off checks and independent task work.
 
 Before recovering, reread the current head and results to catch a completion or new commit. Recover only the same unresolved head; if the head changed while the original review was unfinished, stop and reconcile the reviewed scope without spending another request. The recovery budget is one per repository, PR and head, shared by Code Review and Security Review.
 

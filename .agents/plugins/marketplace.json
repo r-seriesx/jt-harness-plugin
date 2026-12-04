@@ -1,14 +1,14 @@
 {
-  "name": "rseriesx-harness",
+  "name": "jurislm-jt-harness",
   "interface": {
-    "displayName": "rSeriesX Harness Plugin"
+    "displayName": "JT Harness Plugin"
   },
   "plugins": [
     {
-      "name": "rseriesx-harness-plugin",
+      "name": "jt-harness-plugin",
       "source": {
         "source": "url",
-        "url": "https://github.com/r-seriesx/rseriesx-harness-plugin",
+        "url": "https://github.com/r-seriesx/jt-harness-plugin",
         "ref": "main"
       },
       "policy": {

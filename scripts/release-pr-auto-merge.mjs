@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 
 const REPOSITORY_ID = 1377922823;
 const ORGANIZATION_ID = 273012487;
-const REPOSITORY_NAME = "rseriesx-harness-plugin";
+const REPOSITORY_NAME = "jt-harness-plugin";
 const REPOSITORY_API_PATH = `/repositories/${REPOSITORY_ID}`;
 const OWNERS = new Set(["jurislm", "r-seriesx"]);
 const BASE_BRANCH = "main";
