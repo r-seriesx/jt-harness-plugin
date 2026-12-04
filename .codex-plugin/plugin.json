@@ -1,16 +1,16 @@
 {
-  "name": "jt-harness-plugin",
+  "name": "rseriesx-harness-plugin",
   "version": "2.4.15",
-  "description": "Codex compatibility metadata for JT Harness engineering rules.",
+  "description": "Codex compatibility metadata for rSeriesX Harness engineering rules.",
   "author": {
     "name": "Terry Chen",
     "url": "https://github.com/r-seriesx"
   },
-  "repository": "https://github.com/r-seriesx/jt-harness-plugin",
+  "repository": "https://github.com/r-seriesx/rseriesx-harness-plugin",
   "license": "MIT",
   "skills": "./skills/",
   "interface": {
-    "displayName": "JT Harness Plugin",
+    "displayName": "rSeriesX Harness Plugin",
     "shortDescription": "Automatic engineering delivery rules.",
     "longDescription": "Automatically supplies Linear tracking, platform plugin routing, one-pass review, and merge rules for engineering work.",
     "developerName": "JurisLM",
@@ -19,9 +19,9 @@
       "Read",
       "Write"
     ],
-    "defaultPrompt": "Use using-jt-harness for this engineering task.",
-    "composerIcon": "./assets/jt-harness.png",
-    "logo": "./assets/jt-harness.png",
-    "websiteURL": "https://r-seriesx.github.io/jt-harness-plugin/"
+    "defaultPrompt": "Use using-rseriesx-harness for this engineering task.",
+    "composerIcon": "./assets/rseriesx-harness.png",
+    "logo": "./assets/rseriesx-harness.png",
+    "websiteURL": "https://r-seriesx.github.io/rseriesx-harness-plugin/"
   }
 }

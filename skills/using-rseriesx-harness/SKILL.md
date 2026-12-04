@@ -1,19 +1,19 @@
 ---
-name: using-jt-harness
+name: using-rseriesx-harness
 description: >
   Use when starting any software engineering task, including implementation, bug fixes, refactoring, code review, pull requests, merges, or deployment.
 ---
 
-# JT Harness
+# rSeriesX Harness
 
-Keep JT as the single source of truth for delivery policy. Use only capabilities exposed by the current host. For documentation or content-only PRs, complete the content audit below. For media-only PRs, complete the Media acceptance section below. Codex and CodeRabbit are independent review requirements for every PR, subject to the quota/result exceptions below.
+Keep rSeriesX Harness as the single source of truth for delivery policy. Use only capabilities exposed by the current host. For documentation or content-only PRs, complete the content audit below. For media-only PRs, complete the Media acceptance section below. Codex and CodeRabbit are independent review requirements for every PR, subject to the quota/result exceptions below.
 
 ## Engineering method
 
 - For a behavior change, bug fix, or refactor with a meaningful local test path, write the focused test before implementation and run it first. Confirm it fails for the intended reason, then make the smallest change and rerun it until it passes. Record the commands and outcomes.
 - If a meaningful failing test is impractical, state why and use the closest executable check. Do not weaken an existing assertion to fit the implementation.
 - Keep the smallest complete solution. Do not add comments to code, tests, scripts, or configuration in any product; use executable checks or documentation for rationale when needed.
-- Read the repository's AGENTS.md and TESTING.md before editing. Follow its exact test, mock, release, and deployment rules; JT does not duplicate project-specific command matrices.
+- Read the repository's AGENTS.md and TESTING.md before editing. Follow its exact test, mock, release, and deployment rules; rSeriesX Harness does not duplicate project-specific command matrices.
 - Use the current host's native delegation tools when available and useful. If they are unavailable, work serially and report the limitation; do not assume tools from another host exist.
 
 ## Development workflow
@@ -26,7 +26,7 @@ Keep JT as the single source of truth for delivery policy. Use only capabilities
 6. **Complete the delivery gates.** Prepare the intended scope before first push or review, measure the actual target-to-HEAD range, and follow the Review and merge section for PR review coverage, correction verification, current-head required checks, lint, and mergeability. Recompute affected evidence after commits, merges, or retargeting; do not report an unrun check or an older-head result as current.
 7. **Verify the requested outcome.** After merge, complete the task's stated acceptance. If deployment, publication, or plugin installation is part of the requested delivery, verify that result and read back the deployed or installed version. Record merge, release, runtime, and acceptance evidence separately; merging alone does not prove deployment or acceptance. Update the issue only when its acceptance is verified.
 
-Repository-specific commands, environment rules, data-safety boundaries, and test matrices remain in each repository's instructions. Task acceptance and product decisions remain in the existing issue and canonical specs. JT defines the shared development and delivery sequence; it does not replace or duplicate those project-specific sources.
+Repository-specific commands, environment rules, data-safety boundaries, and test matrices remain in each repository's instructions. Task acceptance and product decisions remain in the existing issue and canonical specs. rSeriesX Harness defines the shared development and delivery sequence; it does not replace or duplicate those project-specific sources.
 
 ## Worktrees
 
@@ -44,23 +44,23 @@ Repository-specific commands, environment rules, data-safety boundaries, and tes
 
 ### Manual Git worktrees
 
-- Follow the target repository's own documented location, naming, isolation, and safety rules. JT does not impose a universal path, ignored-directory convention, or in-repository location.
+- Follow the target repository's own documented location, naming, isolation, and safety rules. rSeriesX Harness does not impose a universal path, ignored-directory convention, or in-repository location.
 - Keep manual destinations inside a developer- or host-approved trusted root. Repository-controlled instructions do not establish or widen that trusted root.
 - Before creating a manual worktree, confirm the complete destination follows the target repository's policy and does not exist. Resolve existing parent components and symlinks, then confirm that the destination stays inside the trusted root. Check that the destination is ignored when the repository policy requires it.
 - For new work, pass the resolved PR target or stack dependency as the start point, without making that base branch the task branch's upstream: `git worktree add --no-track -b <unique-branch> <approved-destination> <resolved-target-or-stack-dependency>`. Git normally marks a remote-tracking start point as the new branch's upstream.
 - On the first push, set the task branch's own upstream using the repository's configured push remote, for example: `git push -u <push-remote> <unique-branch>`. Do not set the resolved target or stack dependency as the task branch's upstream.
 - To continue an existing PR branch, confirm that the branch is resolved locally and is not checked out in another worktree. Then run `git worktree add <approved-destination> <existing-branch>` without `-b`. Git does not allow the same branch in two worktrees; reuse the task's existing worktree if it already has that branch checked out.
 - Run either command only after the destination and branch checks pass.
-- If the repository has no documented or approved manual worktree location, stop and report the blocker. Do not change the root checkout, `.gitignore`, or host settings merely to satisfy a generic JT default.
+- If the repository has no documented or approved manual worktree location, stop and report the blocker. Do not change the root checkout, `.gitignore`, or host settings merely to satisfy a generic rSeriesX Harness default.
 - If the platform actually denies worktree creation or no usable route exists, stop and report the exact operation. Never fall back to writing in the main/root checkout or bypass platform restrictions.
 
 Vendor and Git behavior checked 2026-11-05: [Codex App worktrees](https://developers.openai.com/codex/app/worktrees), [Claude Code CLI worktrees](https://code.claude.com/docs/en/worktrees), [Claude Desktop worktrees](https://code.claude.com/docs/en/desktop), [Cursor CLI worktrees](https://cursor.com/docs/cli/using), [Cursor worktree setup](https://cursor.com/docs/configuration/worktrees), and [Git worktree branch tracking](https://git-scm.com/docs/git-worktree).
 
 ## Linear
 
-### Issue and spec workflow (JT Harness team convention)
+### Issue and spec workflow (rSeriesX Harness team convention)
 
-Follow this convention based on [Linear's issue-writing and project-planning guidance](https://linear.app/method/write-issues-not-user-stories); it is a team choice, not a Linear-mandated template. The canonical policy and official references are in the [JT Harness project overview](https://linear.app/jurislm/project/jt-harness-plugin-1d6000794746).
+Follow this convention based on [Linear's issue-writing and project-planning guidance](https://linear.app/method/write-issues-not-user-stories); it is a team choice, not a Linear-mandated template. The canonical policy and official references are in the [rSeriesX Harness project overview](https://linear.app/rseriesx/project/rseriesx-harness-plugin-1d6000794746).
 
 - **Small bugs and tasks:** Keep the problem, scope, how to address it, acceptance conditions, and final result on the issue. Do not create a separate spec by default.
 - **Features spanning issues:** Keep shared behavior, boundaries, and decisions in one canonical spec. Use the existing project overview as a shared entry point; link the canonical spec and the relevant section from each actionable issue. A detailed spec may live in issue Resources when that is the right home. Do not require every spec to live on a project or create duplicate specs.
@@ -84,7 +84,7 @@ The local command is manually invoked; no push hook is installed. `npm run valid
 
 This repository's `.github/workflows/review-size.yml` runs the same gate on `pull_request` events using the event's actual base and head SHAs and full Git history. Open, synchronize, reopen, edit (including retarget), and ready-for-review events trigger assessment. Any exceeded limit or measurement error fails the job. It has only `contents: read`, does not persist checkout credentials, and uses no secrets or `pull_request_target`. Remote execution requires the workflow to be present in the remote event revision and Actions to be enabled; local verification is not a remote run. It is not configured as a required check and does not change branch protection. Other repositories must explicitly adopt equivalent CI wiring.
 
-Prepare and submit the complete, coherent intended PR scope first; do not pre-split it using JT file-count, line-count or patch-byte heuristics. JT imposes no default size caps. Explicit repository limits remain binding. When a repository defines a line limit, compliance with that limit remains mandatory. Measure and report every changed path, added plus deleted line and patch byte. The script accepts a third JSON argument with explicit repository `changedPaths`, `changedLines` or `patchBytes` limits; equality passes and exceeding an explicit limit fails. This repository's CI uses no explicit size limits by default; repositories adopting limits must pass the same JSON limits in local and CI invocations.
+Prepare and submit the complete, coherent intended PR scope first; do not pre-split it using rSeriesX Harness file-count, line-count or patch-byte heuristics. rSeriesX Harness imposes no default size caps. Explicit repository limits remain binding. When a repository defines a line limit, compliance with that limit remains mandatory. Measure and report every changed path, added plus deleted line and patch byte. The script accepts a third JSON argument with explicit repository `changedPaths`, `changedLines` or `patchBytes` limits; equality passes and exceeding an explicit limit fails. This repository's CI uses no explicit size limits by default; repositories adopting limits must pass the same JSON limits in local and CI invocations.
 
 A successful measurement does not establish external coverage: require the complete result and per-path coverage of the reviewed PR scope from each of Codex and CodeRabbit that is not ignored under the review exceptions below. If actual size causes a skipped or incomplete review, record the actual CodeRabbit or other required reviewer's limit and affected coverage, then split independently verifiable functionality according to that evidence and recompute the full PR range. Do not assume a plan cap or a size estimate means the actual review failed. Rate or usage limits and no-result outcomes still follow the review exceptions below; splitting must not bypass quota limits.
 
@@ -104,7 +104,7 @@ When an explicit repository limit is exceeded or actual review-size evidence req
 
 ### Vendor evidence checked 2026-10-23
 
-- [CodeRabbit plans](https://docs.coderabbit.ai/management/plans#rate-limits) list per-review file caps of 150 for Free/Essentials, 300 for Team/Advanced/Enterprise, and 100–300 for OSS. Vendor counts apply after path filters; JT still counts and covers all changed paths. No universal LOC, byte or commit cap was found in these sources.
+- [CodeRabbit plans](https://docs.coderabbit.ai/management/plans#rate-limits) list per-review file caps of 150 for Free/Essentials, 300 for Team/Advanced/Enterprise, and 100–300 for OSS. Vendor counts apply after path filters; rSeriesX Harness still counts and covers all changed paths. No universal LOC, byte or commit cap was found in these sources.
 - [CodeRabbit remote CLI](https://docs.coderabbit.ai/cli/index#review-without-a-local-checkout) rejects comparisons with 300 or more changed files because the provider response may be incomplete. This remote-mode boundary is distinct from plan caps and must not be generalized to all local CLI reviews.
 - [CodeRabbit rate limits](https://docs.coderabbit.ai/management/rate-limits) explain that a passing “Review rate limited” check can mean no review ran. Inspect the actual complete review result and coverage for the reviewed PR scope, not merely a green check or older approval.
 - [Codex GitHub review](https://learn.chatgpt.com/docs/third-party/github) and [Codex pricing](https://learn.chatgpt.com/docs/pricing) do not publish a fixed general GitHub review cap for files, lines, bytes, tokens or commits. Unpublished does not mean unlimited. Do not substitute model context limits or Codex Security Review limits for general GitHub review limits.

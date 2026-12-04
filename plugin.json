@@ -1,14 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "jt-harness-plugin",
+  "name": "rseriesx-harness-plugin",
   "version": "2.4.15",
   "description": "JurisLM's automatically invoked engineering rules for Codex.",
   "author": {
     "name": "Terry Chen",
     "url": "https://github.com/r-seriesx"
   },
-  "homepage": "https://r-seriesx.github.io/jt-harness-plugin/",
-  "repository": "https://github.com/r-seriesx/jt-harness-plugin",
+  "homepage": "https://r-seriesx.github.io/rseriesx-harness-plugin/",
+  "repository": "https://github.com/r-seriesx/rseriesx-harness-plugin",
   "license": "MIT",
   "keywords": [
     "guidance",
@@ -21,7 +21,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "JT Harness Plugin",
+        "displayName": "rSeriesX Harness Plugin",
         "shortDescription": "Automatic engineering delivery rules.",
         "longDescription": "Automatically supplies Linear tracking, platform plugin routing, one-pass review, and merge rules for engineering work.",
         "developerName": "JurisLM",
@@ -31,11 +31,11 @@
           "Write"
         ],
         "defaultPrompt": [
-          "Use using-jt-harness for this engineering task."
+          "Use using-rseriesx-harness for this engineering task."
         ],
-        "composerIcon": "./assets/jt-harness.png",
-        "logo": "./assets/jt-harness.png",
-        "websiteURL": "https://r-seriesx.github.io/jt-harness-plugin/"
+        "composerIcon": "./assets/rseriesx-harness.png",
+        "logo": "./assets/rseriesx-harness.png",
+        "websiteURL": "https://r-seriesx.github.io/rseriesx-harness-plugin/"
       }
     }
   }

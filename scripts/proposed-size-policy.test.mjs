@@ -22,7 +22,7 @@ test('size report cannot certify reviewer coverage', () => {
   const result = assessSize({changedPaths:0,changedLines:0,patchBytes:0});
   assert.equal(result.requiresCoverageVerification, true);
   assert.equal(Object.hasOwn(result, 'reviewPassed'), false);
-  const policy = readFileSync(new URL('../skills/using-jt-harness/SKILL.md', import.meta.url),'utf8');
+  const policy = readFileSync(new URL('../skills/using-rseriesx-harness/SKILL.md', import.meta.url),'utf8');
   assert.match(policy, /skipped, incomplete, missing or quota-limited reviews never count as Pass/);
   assert.match(policy, /complete result covering the PR scope/);
   assert.match(policy, /Codex and CodeRabbit are independent of each other/);
