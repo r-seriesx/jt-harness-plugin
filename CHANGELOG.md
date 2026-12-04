@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/r-seriesx/rseriesx-harness-plugin/compare/v2.4.15...v3.0.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* 外掛改名為 rSeriesX Harness（rseriesx-harness-plugin） ([#76](https://github.com/r-seriesx/rseriesx-harness-plugin/issues/76))
+
+### refactor
+
+* 外掛改名為 rSeriesX Harness（rseriesx-harness-plugin） ([#76](https://github.com/r-seriesx/rseriesx-harness-plugin/issues/76)) ([9f0a1bc](https://github.com/r-seriesx/rseriesx-harness-plugin/commit/9f0a1bc71c2ef2b6f256a3e4632d84439a095738))
+
 ## [2.4.15](https://github.com/r-seriesx/jt-harness-plugin/compare/v2.4.14...v2.4.15) (2026-11-26)
 
 
