@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.0.0](https://github.com/r-seriesx/jt-harness-plugin/compare/v3.0.0...v4.0.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* 外掛名稱還原為 JT Harness ([#78](https://github.com/r-seriesx/jt-harness-plugin/issues/78))
+
+### refactor
+
+* 外掛名稱還原為 JT Harness ([#78](https://github.com/r-seriesx/jt-harness-plugin/issues/78)) ([81234ce](https://github.com/r-seriesx/jt-harness-plugin/commit/81234ced3c35deb6f2f10b78633093cdcfaef4ba))
+
 ## [3.0.0](https://github.com/r-seriesx/rseriesx-harness-plugin/compare/v2.4.15...v3.0.0) (2026-12-04)
 
 
