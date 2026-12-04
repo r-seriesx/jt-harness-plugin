@@ -1,6 +1,6 @@
 {
   "name": "jt-harness-plugin",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Codex compatibility metadata for JT Harness engineering rules.",
   "author": {
     "name": "Terry Chen",
