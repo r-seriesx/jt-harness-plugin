@@ -35,7 +35,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-mark"></span> 軟體工程工作的交付指南</p>
           <h1>為軟體工程任務<br>建立清楚的交付路徑。</h1>
-          <p class="hero-lead">JT Harness Plugin 為 Codex 與 Cursor 提供一個自動觸發的軟體工程交付 Skill，涵蓋 issue 追蹤、平台工具路由、審查與合併規則。</p>
+          <p class="hero-lead">JT Harness Plugin 為 Codex 與 Cursor 提供一個自動觸發的軟體工程交付 Skill，涵蓋平台工具路由、審查與合併規則。</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#install">開始安裝 <span aria-hidden="true">↓</span></a>
             <a class="button button-secondary" href="https://github.com/r-seriesx/jt-harness-plugin">檢視原始碼 <span aria-hidden="true">↗</span></a>
@@ -54,43 +54,34 @@
           <ol class="flow-list">
             <li>
               <span class="flow-number">01</span>
-              <div><strong>追蹤工作</strong><p>在 Linear 找到或建立對應 issue</p></div>
-            </li>
-            <li>
-              <span class="flow-number">02</span>
               <div><strong>套用平台規則</strong><p>Coolify 與 Hetzner 工作交給對應 Skill</p></div>
             </li>
             <li>
-              <span class="flow-number">03</span>
+              <span class="flow-number">02</span>
               <div><strong>審查後再合併</strong><p>處理審查意見，確認檢查與合併條件</p></div>
             </li>
           </ol>
-          <div class="flow-card-foot"><span class="status-dot"></span> 從 issue 開始，完成驗證後交付</div>
+          <div class="flow-card-foot"><span class="status-dot"></span> 完成驗證後交付</div>
         </aside>
       </section>
 
       <section class="content-section" id="features">
-        <div class="section-kicker">WHAT IT DOES <span>01 — 03</span></div>
+        <div class="section-kicker">WHAT IT DOES <span>01 — 02</span></div>
         <div class="section-content">
           <div class="section-heading">
             <h2>軟體工程開始時，<br>自動載入交付規則。</h2>
-            <p>當 Agent 開始軟體開發、修 bug、審查程式碼、處理 PR 或部署時，JT Harness 會提供一致的交付規則，協助追蹤工作並確認交付條件。</p>
+            <p>當 Agent 開始軟體開發、修 bug、審查程式碼、處理 PR 或部署時，JT Harness 會提供一致的交付規則，協助確認工具路由與交付條件。</p>
           </div>
           <div class="feature-grid">
             <article class="feature-card">
-              <span class="feature-index">01 / TRACK</span>
-              <h3>任務有跡可循</h3>
-              <p>先在 Linear 對應 issue：小任務寫清處理方式與驗收；跨 issue 功能連結共用 spec。完成後記錄結果、PR、審查、檢查與合併狀態。</p>
-            </article>
-            <article class="feature-card">
-              <span class="feature-index">02 / ROUTE</span>
+              <span class="feature-index">01 / ROUTE</span>
               <h3>工具各司其職</h3>
               <p>Coolify 資源使用 Coolify Skill；Hetzner Cloud 與 Storage Box 使用 Hetzner Skill。</p>
             </article>
             <article class="feature-card">
-              <span class="feature-index">03 / REVIEW</span>
+              <span class="feature-index">02 / REVIEW</span>
               <h3>通過審查門檻</h3>
-              <p>Codex 與 CodeRabbit 各對每個 PR 進行一次完整審查，不綁定特定提交。供應商已完成 PR 分析，且摘要或報告列出全部意見時，行內留言貼不上不必重審。純文件／內容 PR 確認沒有程式碼、操作型指示／政策或設定變更後，須完成內容 audit：對照 canonical repo source 或權威來源核對事實、驗證連結與命令／檔案範例，每次內容 audit 都須記錄 changed paths、claim/source pairs、link/example 結果、格式或頁面佈局變更的渲染輸出證據，及已審查 commit SHA。格式或頁面佈局變更時檢查渲染結果；該 commit 後若文件／內容路徑再變更，合併前重做對應 audit 並更新證據。純媒體 PR 完成媒體驗收。Codex 或 CodeRabbit 確認觸及 rate／usage limit，或確認審查已結束但未產生結果時，記錄該 reviewer 的例外，不重試或要求替代；另一 reviewer 仍須完成 PR 範圍的完整審查。如果兩者都未完成 PR 審查，停止交付。一般錯誤、審查失敗或不完整、狀態缺失、排隊中或執行中皆不符合例外。合併前必須解決 Codex 與 CodeRabbit 的可採取行動 findings 並驗證修正。修正 findings 後，不再請求完整或差異審查。記錄實際審查的 SHA、最終 SHA、確切修正差異及驗證結果；原審查不涵蓋修正。無關變更另開 PR。本機全專案 lint 必須通過；最新提交的必要檢查通過且 GitHub 可合併後，依規則合併。交付用 PR 不應該開成草稿（草稿不會觸發 Codex 與 CodeRabbit 自動審查）；如果已經開了草稿，要立刻轉成 ready；ready PR 沒有自動審查時，依規則各請求一次。GitHub 實際阻擋時記錄原因，不繞過平台限制。僅審查或明確禁止合併的工作不合併。</p>
+              <p>Codex 與 CodeRabbit 各對每個 PR 進行一次完整審查，不綁定特定提交。供應商已完成 PR 分析，且摘要或報告列出全部意見時，行內留言貼不上不必重審。Codex 或 CodeRabbit 確認觸及 rate／usage limit，或確認審查已結束但未產生結果時，記錄該 reviewer 的例外，不重試或要求替代；另一 reviewer 仍須完成 PR 範圍的完整審查。如果兩者都未完成 PR 審查，停止交付。一般錯誤、審查失敗或不完整、狀態缺失、排隊中或執行中皆不符合例外。合併前必須解決 Codex 與 CodeRabbit 的可採取行動 findings 並驗證修正。修正 findings 後，不再請求完整或差異審查。記錄實際審查的 SHA、最終 SHA、確切修正差異及驗證結果；原審查不涵蓋修正。無關變更另開 PR。本機全專案 lint 必須通過；最新提交的必要檢查通過且 GitHub 可合併後，依規則合併。交付用 PR 不應該開成草稿（草稿不會觸發 Codex 與 CodeRabbit 自動審查）；如果已經開了草稿，要立刻轉成 ready；ready PR 沒有自動審查時，依規則各請求一次。GitHub 實際阻擋時記錄原因，不繞過平台限制。僅審查或明確禁止合併的工作不合併。</p>
             </article>
           </div>
         </div>
@@ -133,11 +124,11 @@ codex plugin add jt-harness-plugin@jurislm-jt-harness</code></pre>
         <div class="scope-content">
           <div>
             <h2>這是一個 Skill，<br>不是另一套服務。</h2>
-            <p>JT Harness 的 Skill 會自動觸發並提供交付規則。main/root checkout 僅供任務開發唯讀：工作目錄乾淨且更新安全時，可用 <code>git pull --ff-only</code> 更新；不得在該 checkout 編輯任務檔案、提交任務變更或直接推送開發變更。<a class="inline-link" href="https://github.com/r-seriesx/jt-harness-plugin/blob/main/skills/using-jt-harness/SKILL.md">閱讀完整交付規則</a>。</p>
+            <p>JT Harness 的 Skill 會自動觸發並提供交付規則。<a class="inline-link" href="https://github.com/r-seriesx/jt-harness-plugin/blob/main/skills/using-jt-harness/SKILL.md">閱讀完整交付規則</a>。</p>
           </div>
           <ul class="scope-list">
             <li><span>✓</span> Codex 與 Cursor 的軟體工程交付規則</li>
-            <li><span>✓</span> Linear 追蹤、平台 Skill 路由、審查與合併規則</li>
+            <li><span>✓</span> 平台 Skill 路由、審查與合併規則</li>
             <li><span>—</span> 不包含 MCP server、slash command、OAuth 或 hosted endpoint</li>
             <li><span>—</span> 不發布 npm package；版本透過 GitHub Releases 發布</li>
             <li><span>✓</span> 授權採用 <a class="inline-link" href="https://github.com/r-seriesx/jt-harness-plugin/blob/main/LICENSE">MIT License</a></li>
