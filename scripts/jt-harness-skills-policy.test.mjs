@@ -122,6 +122,13 @@ test("one initial review per provider; finding fixes use verification, not a new
   assert.doesNotMatch(skill, /obtain one focused verification|provider's scoped follow-up/);
   const recovery = readFileSync(new URL("skills/using-jt-harness/references/stalled-codex-review.md", repositoryRoot), "utf8");
   assert.match(recovery, /Never recover or repeat a completed review/);
+  assert.match(recovery, /Use one shared canonical recovery record/);
+  assert.match(recovery, /When the PR has a linked Linear issue and the environment exposes Linear tools, use that Linear issue/);
+  assert.match(
+    recovery,
+    /When the PR has no linked Linear issue or Linear tools are unavailable, use a GitHub PR discussion comment on that PR instead/,
+  );
+  assert.match(recovery, /Establish a single writer or an atomic shared claim before reserving the attempt/);
   const english = readFileSync(new URL("site/en/index.html", repositoryRoot), "utf8");
   const chinese = readFileSync(new URL("site/index.html", repositoryRoot), "utf8");
   assert.match(english, /Do not request a second full or focused review after fixing findings/);
