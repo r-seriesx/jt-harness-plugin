@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.0.0](https://github.com/r-seriesx/jt-harness-plugin/compare/v4.0.0...v5.0.0) (2026-12-13)
+
+
+### ⚠ BREAKING CHANGES
+
+* 移除 size gate、Linear 與 Worktrees 等規範區塊，外掛規範大幅精簡，升為 v5.0.0。
+
+### refactor
+
+* 精簡 jt-harness-plugin 規範與程式碼（JUR-1598） ([7df3ebd](https://github.com/r-seriesx/jt-harness-plugin/commit/7df3ebd917e04861571d42787a461bb9d51abde4))
+
 ## [4.0.0](https://github.com/r-seriesx/jt-harness-plugin/compare/v3.0.0...v4.0.0) (2026-12-04)
 
 
