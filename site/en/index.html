@@ -35,7 +35,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-mark"></span> Delivery rules for software engineering</p>
           <h1>A clear delivery path<br>for software work.</h1>
-          <p class="hero-lead">JT Harness Plugin provides a single automatically invoked Skill for software engineering work in Codex and Cursor. It defines consistent rules for issue tracking, tool routing, code review, and merging.</p>
+          <p class="hero-lead">JT Harness Plugin provides a single automatically invoked Skill for software engineering work in Codex and Cursor. It defines consistent rules for tool routing, code review, and merging.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#install">Install the plugin <span aria-hidden="true">↓</span></a>
             <a class="button button-secondary" href="https://github.com/r-seriesx/jt-harness-plugin">View source <span aria-hidden="true">↗</span></a>
@@ -54,43 +54,34 @@
           <ol class="flow-list">
             <li>
               <span class="flow-number">01</span>
-              <div><strong>Track the work</strong><p>Find or create the matching Linear issue</p></div>
-            </li>
-            <li>
-              <span class="flow-number">02</span>
               <div><strong>Route platform work</strong><p>Use the right Skill for Coolify and Hetzner</p></div>
             </li>
             <li>
-              <span class="flow-number">03</span>
+              <span class="flow-number">02</span>
               <div><strong>Review before merge</strong><p>Resolve findings and confirm merge gates</p></div>
             </li>
           </ol>
-          <div class="flow-card-foot"><span class="status-dot"></span> Start with an issue. Deliver after verification.</div>
+          <div class="flow-card-foot"><span class="status-dot"></span> Deliver after verification.</div>
         </aside>
       </section>
 
       <section class="content-section" id="features">
-        <div class="section-kicker">WHAT IT DOES <span>01 — 03</span></div>
+        <div class="section-kicker">WHAT IT DOES <span>01 — 02</span></div>
         <div class="section-content">
           <div class="section-heading">
             <h2>Consistent delivery rules<br>for software engineering.</h2>
-            <p>When an agent starts software development, fixes a bug, reviews code, works on a pull request, or deploys, JT Harness provides consistent rules for tracking the work and verifying delivery.</p>
+            <p>When an agent starts software development, fixes a bug, reviews code, works on a pull request, or deploys, JT Harness provides consistent rules for tool routing and verifying delivery.</p>
           </div>
           <div class="feature-grid">
             <article class="feature-card">
-              <span class="feature-index">01 / TRACK</span>
-              <h3>Keep work traceable</h3>
-              <p>Find or create the Linear issue first. Keep small tasks actionable with their approach and acceptance; link a shared spec for features spanning issues. Record the outcome, pull request, reviews, checks, and merge status when finished.</p>
-            </article>
-            <article class="feature-card">
-              <span class="feature-index">02 / ROUTE</span>
+              <span class="feature-index">01 / ROUTE</span>
               <h3>Use the right tools</h3>
               <p>Use the Coolify Skill for Coolify resources, and the Hetzner Skill for Hetzner Cloud and Storage Box.</p>
             </article>
             <article class="feature-card">
-              <span class="feature-index">03 / REVIEW</span>
+              <span class="feature-index">02 / REVIEW</span>
               <h3>Clear review gates</h3>
-              <p>Use one complete review each with Codex and CodeRabbit per PR, not per commit. If analysis completed and all findings are in the provider’s PR summary or report, failed inline posting does not require a rerun. Documentation/content-only PRs confirm there are no code, operational-policy, or configuration changes and complete a content audit: verify factual claims against canonical repository or authoritative sources and validate links and command/file examples. For every content audit, record changed paths, claim/source pairs, link/example results, rendered-output evidence for formatting or page layout changes, and the audited commit SHA. Inspect rendered output only when formatting or page layout changes. Re-audit any documentation/content paths changed after that commit before merging. Media-only PRs complete media acceptance. If Codex or CodeRabbit confirms a rate/usage limit or confirms that a review finished without a result, record that reviewer exception without retrying or requesting a replacement; the other reviewer still needs a complete review of the PR scope. If neither reviewer completes a PR review, stop delivery. Generic errors, failed or incomplete reviews, missing statuses, and queued or running reviews do not qualify for exceptions. Resolve actionable Codex and CodeRabbit findings and verify fixes before merging. Do not request a second full or focused review after fixing findings. Record the reviewed SHA, final SHA, exact fixing diff and verification results; the original review does not cover the fixes. Unrelated scope needs a separate PR. Local full-project lint must pass, including existing main failures. Once current-head required checks pass and GitHub reports the PR mergeable, merge directly. Delivery PRs should not be opened as drafts; if one is already a draft, mark it ready immediately. If automatic reviews do not start on a ready PR, request each required review once. Record actual GitHub blockers without bypassing platform restrictions. Do not merge review-only or explicitly no-merge work.</p>
+              <p>Use one complete review each with Codex and CodeRabbit per PR, not per commit. If analysis completed and all findings are in the provider’s PR summary or report, failed inline posting does not require a rerun. If Codex or CodeRabbit confirms a rate/usage limit or confirms that a review finished without a result, record that reviewer exception without retrying or requesting a replacement; the other reviewer still needs a complete review of the PR scope. If neither reviewer completes a PR review, stop delivery. Generic errors, failed or incomplete reviews, missing statuses, and queued or running reviews do not qualify for exceptions. Resolve actionable Codex and CodeRabbit findings and verify fixes before merging. Do not request a second full or focused review after fixing findings. Record the reviewed SHA, final SHA, exact fixing diff and verification results; the original review does not cover the fixes. Unrelated scope needs a separate PR. Local full-project lint must pass, including existing main failures. Once current-head required checks pass and GitHub reports the PR mergeable, merge directly. Delivery PRs should not be opened as drafts; if one is already a draft, mark it ready immediately. If automatic reviews do not start on a ready PR, request each required review once. Record actual GitHub blockers without bypassing platform restrictions. Do not merge review-only or explicitly no-merge work.</p>
             </article>
           </div>
         </div>
@@ -133,11 +124,11 @@ codex plugin add jt-harness-plugin@jurislm-jt-harness</code></pre>
         <div class="scope-content">
           <div>
             <h2>A Skill, not<br>another service.</h2>
-            <p>The JT Harness Skill is automatically invoked and provides delivery rules. The main/root checkout is read-only for task development: when clean and safe, update it with <code>git pull --ff-only</code>; do not edit task files, commit task changes, or directly push development changes from it. <a class="inline-link" href="https://github.com/r-seriesx/jt-harness-plugin/blob/main/skills/using-jt-harness/SKILL.md">Read the full delivery rules</a>.</p>
+            <p>The JT Harness Skill is automatically invoked and provides delivery rules. <a class="inline-link" href="https://github.com/r-seriesx/jt-harness-plugin/blob/main/skills/using-jt-harness/SKILL.md">Read the full delivery rules</a>.</p>
           </div>
           <ul class="scope-list">
             <li><span>✓</span> Software engineering delivery rules for Codex and Cursor</li>
-            <li><span>✓</span> Linear tracking, platform Skill routing, review and merge rules</li>
+            <li><span>✓</span> Platform Skill routing, review and merge rules</li>
             <li><span>—</span> No MCP server, slash commands, OAuth, or hosted endpoint</li>
             <li><span>—</span> No npm package; releases are published on GitHub</li>
             <li><span>✓</span> Licensed under the <a class="inline-link" href="https://github.com/r-seriesx/jt-harness-plugin/blob/main/LICENSE">MIT License</a>.</li>
